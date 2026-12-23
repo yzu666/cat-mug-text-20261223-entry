@@ -48,6 +48,8 @@ def main() -> int:
 
     if len(data) > MAX_BYTES:
         raise ValueError(f"scene.jpg is {len(data)} bytes, over the 1 MiB gate")
+    if data[-2:] != b"\xff\xd9":
+        raise ValueError("scene.jpg is truncated (missing EOI marker)")
     size = jpeg_size(data)
     if size != EXPECTED_SIZE:
         raise ValueError(f"scene.jpg is {size[0]}x{size[1]}, gate wants 1024x1024")
