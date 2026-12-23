@@ -6,6 +6,10 @@ Writes the entry picture to /output/entry.png. The picture itself
 the build session and ships beside this file; this program validates
 it against the gate (whole JPEG, 1024x1024, at most 1 MiB) and copies
 it to the output path the gate reads. Standard library only.
+
+Entrypoint: ``python3 -P -s main.py`` re-validates scene.jpg on
+every run (JPEG markers, 1024x1024, at most 1 MiB) before copying
+it byte-for-byte to ``/output/entry.png``.
 """
 
 import os
